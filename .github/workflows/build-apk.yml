@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -39,7 +39,7 @@ jobs:
 
       - name: Ensure Capacitor & Sync Android
         run: |
-          bun add -d @capacitor/cli @capacitor/core @capacitor/android
+          bun add -d @capacitor/cli@8 @capacitor/core@8 @capacitor/android@8
           if [ ! -d "android" ]; then
             bunx cap add android
           fi
