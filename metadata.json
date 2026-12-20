@@ -1,0 +1,6 @@
+{
+  "name": "Qar Zirvəsi 3D — Qış Off-Road və Buzlu Göl Rallisi",
+  "description": "Qarlı dağlar, buzlu göl, şam meşəsi, 5 fərqli maşın, yarışlar, off-road tapşırıqları, qaraj və mobil idarəetmə ilə 3D qış ralli oyunu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
