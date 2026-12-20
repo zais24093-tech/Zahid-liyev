@@ -37,12 +37,13 @@ jobs:
           bun install --frozen-lockfile || bun install
           bun run build
 
-      - name: Sync Capacitor Android
+      - name: Ensure Capacitor & Sync Android
         run: |
+          bun add -d @capacitor/cli @capacitor/core @capacitor/android
           if [ ! -d "android" ]; then
-            npx cap add android
+            bunx cap add android
           fi
-          npx cap sync android
+          bunx cap sync android
 
       - name: Build Debug APK
         run: |
