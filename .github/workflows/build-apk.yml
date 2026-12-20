@@ -1,17 +1,19 @@
 name: Build Android APK
 
 on:
+  push:
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
-  build:
+  build-apk:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repo
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -27,9 +29,9 @@ jobs:
           curl -fL "https://github.com/zais24093-tech/Zahid-liyev/releases/download/V1.0.0/Zahid-liyev-baku-3d-All22-UltraHD-215MB-v15.zip" -o game.zip
           unzip -q game.zip -d extracted_game
 
-      - name: Install dependencies & build web
+      - name: Install dependencies & build web app
         run: |
-          npm ci || npm install
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Sync Capacitor Android
